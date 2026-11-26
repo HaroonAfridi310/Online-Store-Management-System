@@ -1,12 +1,8 @@
 
-from database import get_connection
-from validation import (
-    validate_order,
-    validate_order_status,
-    validate_payment
-)
 from decimal import Decimal
 
+from database import get_connection
+from validation import validate_order, validate_order_status, validate_payment
 
 # Allowed order status progression.
 ALLOWED_STATUS_TRANSITIONS = {

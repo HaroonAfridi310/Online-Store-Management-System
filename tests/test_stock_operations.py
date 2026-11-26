@@ -1,3 +1,4 @@
+
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -34,18 +35,22 @@ def test_increase_product_stock_updates_existing_product(mock_get_connection):
 
 @pytest.mark.parametrize("quantity", [0, -1, 1.5, True, "3"])
 def test_increase_product_stock_rejects_invalid_quantity(quantity):
-    with patch("stock_operations.get_connection") as mock_get_connection:
-        with pytest.raises(ValueError):
-            stock_operations.increase_product_stock(12, quantity)
+    with (
+        patch("stock_operations.get_connection") as mock_get_connection,
+        pytest.raises(ValueError),
+    ):
+        stock_operations.increase_product_stock(12, quantity)
 
     mock_get_connection.assert_not_called()
 
 
 @pytest.mark.parametrize("product_id", [0, -1, 1.5, True, "12"])
 def test_increase_product_stock_rejects_invalid_product_id(product_id):
-    with patch("stock_operations.get_connection") as mock_get_connection:
-        with pytest.raises(ValueError):
-            stock_operations.increase_product_stock(product_id, 3)
+    with (
+        patch("stock_operations.get_connection") as mock_get_connection,
+        pytest.raises(ValueError),
+    ):
+        stock_operations.increase_product_stock(product_id, 3)
 
     mock_get_connection.assert_not_called()
 
@@ -78,4 +83,3 @@ def test_increase_product_stock_rolls_back_database_failure(mock_get_connection)
     connection.commit.assert_not_called()
     cursor.close.assert_called_once()
     connection.close.assert_called_once()
-

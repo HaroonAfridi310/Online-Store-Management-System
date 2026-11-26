@@ -1,10 +1,6 @@
 
 from database import get_connection
-from validation import (
-    validate_product,
-    validate_product_id,
-    validate_search_keyword
-)
+from validation import validate_product, validate_product_id, validate_search_keyword
 
 
 def get_all_products():

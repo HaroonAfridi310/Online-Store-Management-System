@@ -5,26 +5,22 @@ import mysql.connector
 import streamlit as st
 
 from database import get_connection
-
-from product_operations import (
-    get_all_products,
-    search_products,
-    get_product_by_id,
-    add_products,
-    delete_product
-)
-
-from stock_operations import increase_product_stock
-
 from order_operations import (
     create_order,
+    delete_order,
     get_all_orders,
     get_order_details,
-    update_order_status,
     record_payment,
-    delete_order
+    update_order_status,
 )
-
+from product_operations import (
+    add_products,
+    delete_product,
+    get_all_products,
+    get_product_by_id,
+    search_products,
+)
+from stock_operations import increase_product_stock
 
 # ==================================================
 # LOGGING AND SESSION STATE
